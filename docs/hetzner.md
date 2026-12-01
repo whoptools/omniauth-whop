@@ -1,6 +1,6 @@
 # OmniAuth Whop demo on Hetzner
 
-The Rack demo runs at **https://omniauth-ruby.whoptools.com** on the existing Corsego server (`188.245.75.73`), alongside Pay and Webflow. It uses Whop's production OAuth environment. No new server is required.
+The Rack demo runs at **https://omniauth-ruby.whoptools.com** on the shared WhopTools server (`5.222.54.11`, named apps), alongside Pay and Webflow. It uses Whop's production OAuth environment. No new server is required.
 
 ## Interface
 
@@ -12,7 +12,7 @@ The server-rendered interface uses pinned `@frosted-ui/colors` and self-hosted I
 - Limits: 256 MB memory, 0.25 CPU, bounded logs, automatic restart and health checks.
 - Releases: `/opt/omniauth-whop/releases/<commit>`; `current` points to the active release.
 - Secrets: `/opt/omniauth-whop/shared/runtime.env`, root-owned mode 0600, outside all build contexts.
-- HTTPS: existing Kamal Proxy; DNS A records `omniauth-ruby` (canonical) and `omniauth` (legacy, redirects) point to `188.245.75.73`.
+- HTTPS: existing Kamal Proxy; DNS A records `omniauth-ruby` (canonical) and `omniauth` (legacy, redirects) point to `5.222.54.11`.
 
 Required runtime variables:
 
@@ -41,7 +41,7 @@ The installed script accepts only `deploy <40-character commit SHA>` for current
 Retry a failed rollout through GitHub Actions after checking its error. To deploy the current, CI-verified main revision manually:
 
 ```sh
-ssh root@188.245.75.73 "/usr/local/sbin/omniauth-whop-deploy 'deploy <40-character SHA>'"
+ssh root@5.222.54.11 "/usr/local/sbin/omniauth-whop-deploy 'deploy <40-character SHA>'"
 ```
 
 Changes to `deploy/hetzner.sh` require an operator to install the reviewed script at `/usr/local/sbin/omniauth-whop-deploy` (root-owned, mode 0755). The restricted CI account cannot update this script or rotate its key.
