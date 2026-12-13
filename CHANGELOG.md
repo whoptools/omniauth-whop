@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0 — 2026-12-13
+
+- First stable release, with the same API as 0.1.1. From now on, a breaking
+  change comes only in a major version.
+
 ## 0.1.1 — 2026-11-15
 
 - Add fresh Rails/Devise integration checks and minimum-dependency CI.

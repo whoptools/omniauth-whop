@@ -1,7 +1,7 @@
 PATH
   remote: ..
   specs:
-    omniauth-whop (0.1.1)
+    omniauth-whop (1.0.0)
       jwt (>= 2.9, < 4)
       omniauth-oauth2 (~> 1.10, >= 1.10.1)
 
